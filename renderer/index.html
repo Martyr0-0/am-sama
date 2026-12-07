@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A.M Sama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand">
+      <img src="mark.svg" alt="" width="26" height="26" />
+      <b>A.M <em>Sama</em></b>
+    </div>
+    <div class="crumbs"><span id="crumb">Home</span></div>
+    <div id="summary" class="summary"><i></i><span>Checking...</span></div>
+  </header>
+
+  <!-- ===================== sidebar ===================== -->
+  <nav class="side" aria-label="Modules">
+    <div class="side-label">Workspace</div>
+    <button class="nav-item" type="button" data-go="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      <span>Home</span>
+    </button>
+    <div class="side-label">Modules</div>
+    <button class="nav-item" type="button" data-go="am">
+      <img src="face.png" alt="" />
+      <span>A.M Control</span>
+      <i id="navAmDot" class="dot"></i>
+    </button>
+    <button class="nav-item" type="button" data-go="memorial">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.6 1.8 2.2 3 2.2 4.2a2.2 2.2 0 0 1-4.4 0c0-1.2.6-2.4 2.2-4.2z"/><path d="M12 9v1.5"/><rect x="8.5" y="10.5" width="7" height="10.5" rx="1.2"/><path d="M5 21h14"/></svg>
+      <span>Memorial</span>
+      <i id="navMemDot" class="dot"></i>
+    </button>
+    <button class="nav-item" type="button" data-go="nocturne">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+      <span>Nocturne</span>
+      <i id="navNocDot" class="dot"></i>
+    </button>
+    <div class="side-foot">
+      <span>A.M Sama</span>
+      <span id="version" class="muted"></span>
+    </div>
+  </nav>
+
+  <main class="stage">
+    <!-- ===================== home ===================== -->
+    <section class="view" data-view="home">
+      <div class="home">
+        <div class="home-head">
+          <p class="eyebrow">Workspace</p>
+          <h1 id="greeting">Welcome back</h1>
+          <p class="muted">Everything you run from this PC, in one place. Open a module to step inside it.</p>
+        </div>
+        <div class="tiles">
+          <button class="tile" type="button" data-go="am">
+            <div class="tile-top">
+              <span class="tile-icon"><img src="face.png" alt="" /></span>
+              <span id="tileAmBadge" class="badge">offline</span>
+            </div>
+            <b>A.M Control</b>
+            <p>The website, the hub server, the AI brain, A.M Chan and A.M San: switch them on and off and watch their logs.</p>
+            <div class="tile-status"><i id="tileAmDot" class="dot"></i><span id="tileAmStatus">Checking...</span></div>
+            <span class="tile-go">Open <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="tile" type="button" data-go="memorial">
+            <div class="tile-top">
+              <span class="tile-icon candle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.6 1.8 2.2 3 2.2 4.2a2.2 2.2 0 0 1-4.4 0c0-1.2.6-2.4 2.2-4.2z"/><path d="M12 9v1.5"/><rect x="8.5" y="10.5" width="7" height="10.5" rx="1.2"/><path d="M5 21h14"/></svg></span>
+              <span id="tileMemBadge" class="badge">offline</span>
+            </div>
+            <b>In Loving Memory</b>
+            <p>The George Barnaby ARG site: run it on this PC, and open it to the internet on its own Tailscale address when you want people in.</p>
+            <div class="tile-status"><i id="tileMemDot" class="dot"></i><span id="tileMemStatus">Checking...</span></div>
+            <span class="tile-go">Open <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="tile" type="button" data-go="nocturne">
+            <div class="tile-top">
+              <span class="tile-icon candle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg></span>
+              <span id="tileNocBadge" class="badge">offline</span>
+            </div>
+            <b>Nocturne</b>
+            <p>Your own site: every project, whether it's up, every change, one login for everything, and requests from people.</p>
+            <div class="tile-status"><i id="tileNocDot" class="dot"></i><span id="tileNocStatus">Checking...</span></div>
+            <span class="tile-go">Open <span aria-hidden="true">→</span></span>
+          </button>
+          <div class="tile ghost">
+            <div class="tile-top"><span class="tile-icon plus">+</span></div>
+            <b>Room for more</b>
+            <p>Each module is one section of this app. Ask Claude to add the next tool you want to run from here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== A.M Control ===================== -->
+    <section class="view" data-view="am" hidden>
+      <div class="wrap">
+        <section id="website" class="hero" data-state="off">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="hero-main">
+            <div class="eyebrow"><span class="dot"></span><span id="webEyebrow">Website · offline</span></div>
+            <h1>A.M on the internet</h1>
+            <p id="webText" class="hero-text">The website and phone app, opened to the internet through Tailscale Funnel.</p>
+            <div id="urlRow" class="urlrow" hidden>
+              <code id="webUrl"></code>
+              <button id="copyUrl" class="btn" type="button">Copy</button>
+              <button id="openUrl" class="btn" type="button">Open</button>
+            </div>
+            <div id="webChips" class="chips"></div>
+            <p id="webNote" class="warnline" hidden></p>
+            <p id="webError" class="errline" hidden></p>
+          </div>
+          <div class="hero-side">
+            <button id="sw-website" class="switch big" type="button" role="switch" aria-checked="false" aria-label="Website">
+              <span class="knob"></span>
+            </button>
+            <span id="lbl-website" class="swlabel">Off</span>
+          </div>
+        </section>
+
+        <section id="grid" class="grid" aria-label="Services"></section>
+
+        <section id="console" class="console">
+          <div class="console-head">
+            <button id="consoleToggle" class="console-title" type="button" aria-expanded="true">
+              <span class="chev">▾</span> Console
+            </button>
+            <div id="tabs" class="tabs" role="tablist"></div>
+            <div class="console-tools">
+              <label class="follow"><input id="follow" type="checkbox" checked /> Follow</label>
+              <button id="logsFolder" class="btn ghost" type="button">Logs folder</button>
+            </div>
+          </div>
+          <div id="logBox" class="logbox" role="log" aria-live="off"></div>
+        </section>
+
+        <p class="foot">Closing A.M Sama leaves everything running as it is. The website closes whenever its switch or the hub goes off.</p>
+      </div>
+    </section>
+
+    <!-- ===================== the small websites (built by sites.js) ===================== -->
+    <section class="view" data-view="memorial" hidden></section>
+    <section class="view" data-view="nocturne" hidden></section>
+  </main>
+  <script src="shell.js"></script>
+  <script src="app.js"></script>
+  <script src="sites.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "am-sama",
+  "version": "1.1.0",
+  "description": "A.M Sama: the control room that switches A.M's services on and off",
+  "author": "A.M",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "launcher": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-launcher.ps1"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "44.8.0"
+  }
+}
